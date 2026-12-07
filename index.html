@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111014">
+  <meta name="description" content="QUEEN K PERFORMANCE: diario nutrizionale e fitness personale.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>QUEEN K PERFORMANCE</title>
+  <style>
+    :root{color-scheme:dark;--bg:#111014;--panel:#1d1921;--panel2:#28212d;--pink:#f08ab8;--pink2:#ffb4d2;--muted:#b9acba;--line:#3a303e;--white:#fff8fc}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 90% 0%,#382238 0,transparent 34%),var(--bg);color:var(--white);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .wrap{max-width:760px;margin:auto;padding:22px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+    .brand{font-weight:900;letter-spacing:1.8px;color:var(--pink2);font-size:21px}.sub{color:var(--muted);font-size:12px;letter-spacing:1.2px;margin-top:3px}
+    .crown{font-size:28px}.hero{padding:22px;border:1px solid #55394e;border-radius:22px;background:linear-gradient(135deg,#30202e,#1b1720 70%);margin-bottom:16px}
+    h1{font-size:25px;margin:0 0 7px} h2{font-size:17px;margin:0 0 14px} p{line-height:1.45}
+    .muted{color:var(--muted)} .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;min-width:0}
+    .metric{font-size:27px;font-weight:800;margin:7px 0 2px}.label{font-size:12px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
+    .section{margin-top:18px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    label{display:block;color:var(--muted);font-size:13px;margin:0 0 6px}
+    input,select,textarea{width:100%;border:1px solid var(--line);background:#131116;color:var(--white);border-radius:11px;padding:12px;font:inherit;min-width:0}
+    textarea{min-height:74px;resize:vertical}.full{grid-column:1/-1}
+    button{border:0;border-radius:12px;background:var(--pink);color:#24121d;font-weight:800;padding:12px 15px;font:inherit;cursor:pointer}
+    button.secondary{background:var(--panel2);color:var(--white);border:1px solid var(--line)}button.small{padding:7px 10px;font-size:12px}
+    .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.notice{font-size:12px;color:var(--muted);background:#17141a;padding:12px;border-radius:12px;border:1px solid var(--line)}
+    .list{display:grid;gap:8px}.entry{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+    .entry:last-child{border:0}.entry small{color:var(--muted);display:block}.entry button{flex:none}
+    .pill{display:inline-block;background:#44283b;color:#ffc2dc;padding:5px 9px;border-radius:99px;font-size:12px}
+    .footer{text-align:center;color:var(--muted);font-size:11px;margin-top:24px}
+    @media(max-width:480px){.grid{gap:9px}.card{padding:13px}.metric{font-size:23px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.wrap{padding-left:13px;padding-right:13px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div><div class="brand">QUEEN K PERFORMANCE</div><div class="sub">TRAIN SMART · FUEL STRONG</div></div>
+    <div class="crown" aria-hidden="true">♛</div>
+  </header>
+
+  <section class="hero">
+    <span class="pill">LA TUA AREA PERSONALE</span>
+    <h1 id="greeting">Benvenuta, Queen.</h1>
+    <p class="muted" id="todayText">Il tuo percorso, un giorno alla volta.</p>
+    <p style="margin-bottom:0">Allenamento abituale: <strong>ore 11:00</strong> · Primo pasto: <strong>pranzo</strong></p>
+  </section>
+
+  <div class="grid">
+    <div class="card"><div class="label">Calorie introdotte</div><div class="metric" id="intake">0</div><div class="muted">kcal registrate oggi</div></div>
+    <div class="card"><div class="label">Calorie consumate</div><div class="metric" id="burn">Da inserire</div><div class="muted">stima giornaliera Fitbit o manuale</div></div>
+    <div class="card"><div class="label">Proteine</div><div class="metric" id="protein">0 g</div><div class="muted">registrate oggi</div></div>
+    <div class="card"><div class="label">Peso</div><div class="metric" id="weightMetric">-- kg</div><div class="muted">ultima rilevazione</div></div>
+  </div>
+
+  <section class="card section">
+    <h2>＋ Registra un pasto</h2>
+    <div class="formgrid">
+      <div><label for="mealName">Pasto / alimento</label><input id="mealName" placeholder="Es. pranzo post-WOD"></div>
+      <div><label for="mealType">Momento</label><select id="mealType"><option>Pranzo</option><option>Spuntino</option><option>Cena</option><option>Altro</option></select></div>
+      <div><label for="mealKcal">Calorie (kcal)</label><input id="mealKcal" type="number" min="0" inputmode="numeric" placeholder="450"></div>
+      <div><label for="mealProtein">Proteine (g)</label><input id="mealProtein" type="number" min="0" inputmode="decimal" placeholder="35"></div>
+      <div class="full"><button id="addMeal">Salva pasto</button></div>
+    </div>
+    <div class="section"><h2 style="margin-bottom:8px">Pasti di oggi</h2><div class="list" id="mealList"><p class="muted">Non hai ancora registrato pasti.</p></div></div>
+  </section>
+
+  <section class="card section">
+    <h2>＋ Registra allenamento</h2>
+    <div class="formgrid">
+      <div><label for="wodName">Allenamento</label><input id="wodName" placeholder="Es. WOD CrossFit"></div>
+      <div><label for="wodTime">Orario</label><input id="wodTime" type="time" value="11:00"></div>
+      <div><label for="wodDuration">Durata (minuti)</label><input id="wodDuration" type="number" min="0" placeholder="60"></div>
+      <div><label for="wodFeel">Come ti sei sentita?</label><select id="wodFeel"><option>Energica</option><option>Bene</option><option>Faticoso</option><option>Molto faticoso</option></select></div>
+      <div class="full"><button id="addWod">Salva WOD</button></div>
+    </div>
+    <div class="list section" id="wodList"><p class="muted">Nessun WOD registrato oggi.</p></div>
+  </section>
+
+  <section class="card section">
+    <h2>＋ Peso e consumo energetico</h2>
+    <div class="formgrid">
+      <div><label for="weight">Peso (kg)</label><input id="weight" type="number" step="0.1" min="0" placeholder="60.0"></div>
+      <div><label for="burnInput">Calorie consumate totali (kcal)</label><input id="burnInput" type="number" min="0" placeholder="Es. 2200"></div>
+      <div class="full"><button id="saveMetrics">Salva rilevazioni</button></div>
+    </div>
+    <p class="notice">Il consumo calorico è una stima. In questa versione il dato Fitbit non viene ancora importato automaticamente: puoi inserirlo manualmente. Non usare il numero dell'orologio come misura esatta del deficit.</p>
+  </section>
+
+  <section class="card section">
+    <h2>⏱ Digiuno intermittente</h2>
+    <p class="muted" id="fastStatus">Nessun digiuno in corso.</p>
+    <div class="actions"><button id="startFast">Inizia digiuno</button><button class="secondary" id="endFast">Termina digiuno</button></div>
+  </section>
+
+  <section class="card section">
+    <h2>Il tuo check-in</h2>
+    <div class="formgrid">
+      <div><label for="energy">Energia</label><select id="energy"><option>Alta</option><option>Buona</option><option>Media</option><option>Bassa</option></select></div>
+      <div><label for="recovery">Recupero</label><select id="recovery"><option>Buono</option><option>Discreto</option><option>Scarso</option></select></div>
+      <div class="full"><label for="notes">Note della giornata</label><textarea id="notes" placeholder="Fame, stress, sonno, sensazioni..."></textarea></div>
+      <div class="full"><button id="saveCheckin">Salva check-in</button></div>
+    </div>
+  </section>
+
+  <div class="footer">QUEEN K PERFORMANCE · Versione iniziale · I dati sono salvati in questo browser su questo dispositivo.</div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const today = new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+$('todayText').textContent = today.charAt(0).toUpperCase()+today.slice(1);
+const key = 'queen-k-v1';
+let data = JSON.parse(localStorage.getItem(key) || '{"days":{},"fastStart":null}');
+const dayKey = new Date().toISOString().slice(0,10);
+data.days[dayKey] ||= {meals:[],wods:[],weight:null,burn:null,checkin:null};
+const day = () => data.days[dayKey];
+function save(){localStorage.setItem(key,JSON.stringify(data));render();}
+function render(){
+  const d=day(), kcal=d.meals.reduce((s,x)=>s+x.kcal,0), protein=d.meals.reduce((s,x)=>s+x.protein,0);
+  $('intake').textContent=kcal.toLocaleString('it-IT'); $('protein').textContent=protein.toLocaleString('it-IT')+' g';
+  $('burn').textContent=d.burn==null?'Da inserire':d.burn.toLocaleString('it-IT');
+  $('weightMetric').textContent=d.weight==null?'-- kg':d.weight.toFixed(1)+' kg';
+  $('mealList').innerHTML=d.meals.length?d.meals.map((m,i)=>`<div class="entry"><div><strong>${esc(m.name)}</strong><small>${esc(m.type)} · ${m.kcal} kcal · ${m.protein} g proteine</small></div><button class="secondary small" onclick="removeMeal(${i})">Elimina</button></div>`).join(''):'<p class="muted">Non hai ancora registrato pasti.</p>';
+  $('wodList').innerHTML=d.wods.length?d.wods.map((w,i)=>`<div class="entry"><div><strong>${esc(w.name)}</strong><small>${w.time} · ${w.duration||0} min · ${esc(w.feel)}</small></div><button class="secondary small" onclick="removeWod(${i})">Elimina</button></div>`).join(''):'<p class="muted">Nessun WOD registrato oggi.</p>';
+  $('fastStatus').textContent=data.fastStart?'Digiuno iniziato: '+new Date(data.fastStart).toLocaleString('it-IT'):'Nessun digiuno in corso.';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+window.removeMeal=i=>{day().meals.splice(i,1);save();}; window.removeWod=i=>{day().wods.splice(i,1);save();};
+$('addMeal').onclick=()=>{let name=$('mealName').value.trim(),k=Number($('mealKcal').value),p=Number($('mealProtein').value);if(!name||!Number.isFinite(k)||k<0||!Number.isFinite(p)||p<0){alert('Inserisci nome, calorie e proteine valide.');return;}day().meals.push({name,type:$('mealType').value,kcal:k,protein:p});['mealName','mealKcal','mealProtein'].forEach(id=>$(id).value='');save();};
+$('addWod').onclick=()=>{let name=$('wodName').value.trim();if(!name){alert('Inserisci il nome dell’allenamento.');return;}day().wods.push({name,time:$('wodTime').value,duration:Number($('wodDuration').value)||0,feel:$('wodFeel').value});$('wodName').value='';$('wodDuration').value='';save();};
+$('saveMetrics').onclick=()=>{let w=$('weight').value,b=$('burnInput').value;if(w!=='')day().weight=Number(w);if(b!=='')day().burn=Number(b);save();};
+$('startFast').onclick=()=>{if(!data.fastStart)data.fastStart=new Date().toISOString();save();};
+$('endFast').onclick=()=>{if(!data.fastStart){alert('Non risulta un digiuno in corso.');return;}let hours=(Date.now()-new Date(data.fastStart).getTime())/36e5;alert('Digiuno terminato. Durata: '+hours.toFixed(1)+' ore.');data.fastStart=null;save();};
+$('saveCheckin').onclick=()=>{day().checkin={energy:$('energy').value,recovery:$('recovery').value,notes:$('notes').value};save();alert('Check-in salvato.');};
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
